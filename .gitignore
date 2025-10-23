@@ -1,0 +1,24 @@
+# Ignorar la carpeta .vs, que contiene datos de usuario y caché de VS
+.vs/
+
+# Resultados de compilación y carpetas de objetos
+[Bb]in/
+[Oo]bj/
+
+# Paquetes NuGet
+packages/
+*.nupkg
+*.snupkg
+
+# Archivos de usuario/solución
+*.suo
+*.user
+*.userosf
+*.sln.docstates
+
+# Archivos de depuración y log
+*.pdb
+*.log
+
+# Carpetas de pruebas de Visual Studio
+TestResults/
