@@ -1,0 +1,57 @@
+﻿@page "/"
+@using BookTrack.Services
+@using Radzen
+@using Radzen.Blazor
+@inject AuthService AuthService
+@inject NavigationManager Nav
+
+<PageTitle>Login</PageTitle>
+
+<RadzenStack Gap="0" class="rz-my-12 rz-mx-auto rz-border-radius-6 rz-shadow-10" Style="width: 100%; max-width: 400px; overflow: hidden;">
+    <RadzenCard class="rz-shadow-0 rz-border-radius-0 rz-background-color-info rz-p-12" style="text-align: center;">
+        <RadzenText TextStyle="TextStyle.DisplayH3" TagName="TagName.H2" class="rz-color-white rz-mb-0">BookTrack</RadzenText>
+    </RadzenCard>
+
+    <RadzenCard class="rz-shadow-0 rz-p-12">
+        <EditForm Model="model" OnValidSubmit="HandleLogin">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="mb-3">
+                <RadzenLabel Text="Usuario" Style="font-weight:600" />
+                <RadzenTextBox Style="width:100%" @bind-Value="model.Username" Placeholder="Usuario" />
+            </div>
+
+            <div class="mb-3">
+                <RadzenLabel Text="Contraseña" Style="font-weight:600" />
+                <RadzenPassword Style="width:100%" @bind-Value="model.Password" Placeholder="Contraseña" />
+            </div>
+
+            <RadzenButton ButtonType="ButtonType.Submit" Text="Entrar" Style="width:100%" Class="rz-button-primary" />
+
+            @if (!string.IsNullOrEmpty(error))
+            {
+                <div class="text-danger mt-2">@error</div>
+            }
+        </EditForm>
+    </RadzenCard>
+</RadzenStack>
+
+@code {
+    private LoginRequest model = new();
+    private string? error;
+
+    private async Task HandleLogin()
+    {
+        error = null;
+        var ok = await AuthService.LoginAsync(model);
+        if (ok)
+        {
+            Nav.NavigateTo("/home", true);
+        }
+        else
+        {
+            error = "Usuario o contraseña incorrectos";
+        }
+    }
+}
